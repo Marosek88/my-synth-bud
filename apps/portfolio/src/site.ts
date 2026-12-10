@@ -5,6 +5,6 @@ export const site = {
   links: {
     app: "", // TODO: live web app URL once deployed
     github: "https://github.com/Marosek88/my-synth-bud",
-    linkedin: "", // TODO: LinkedIn profile URL
+    linkedin: "https://www.linkedin.com/in/marek-kubiak-7ba78787/",
   },
 };
