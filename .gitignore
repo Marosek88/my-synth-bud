@@ -1,0 +1,22 @@
+node_modules/
+.DS_Store
+.env
+.env.*
+!.env.example
+
+# raw prompt/response logs: may contain sensitive text, only condensed entries are published
+devlog/raw/
+
+# Expo / React Native
+.expo/
+dist/
+web-build/
+ios/
+android/
+*.tsbuildinfo
+
+# Astro
+apps/portfolio/.astro/
+
+# CDK
+cdk.out/

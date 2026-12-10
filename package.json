@@ -1,0 +1,14 @@
+{
+  "name": "my-synth-bud",
+  "private": true,
+  "workspaces": [
+    "apps/*"
+  ],
+  "scripts": {
+    "app": "npm run start -w @msb/app",
+    "app:web": "npm run web -w @msb/app",
+    "portfolio": "npm run dev -w @msb/portfolio",
+    "build:portfolio": "npm run build -w @msb/portfolio",
+    "check": "npm run typecheck --workspaces"
+  }
+}

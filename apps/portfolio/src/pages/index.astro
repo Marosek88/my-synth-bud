@@ -1,0 +1,44 @@
+---
+import Base from "../layouts/Base.astro";
+import { getCollection } from "astro:content";
+import { site } from "../site";
+
+const recent = (await getCollection("devlog"))
+  .sort((a, b) => b.data.date.valueOf() - a.data.date.valueOf())
+  .slice(0, 3);
+---
+<Base>
+  <h1>{site.title}</h1>
+  <p>{site.tagline}</p>
+  <p>
+    {site.links.app ? <a href={site.links.app}>Try the app</a> : <em>App coming soon.</em>}
+    {" · "}<a href={site.links.github}>Source on GitHub</a>
+  </p>
+
+  <section id="premise">
+    <h2>Premise</h2>
+    <p>TODO: the problem, who it is for, and what the two assistants (notes, home items) do.</p>
+  </section>
+
+  <section id="implementation">
+    <h2>Implementation</h2>
+    <ul>
+      <li><strong>Client:</strong> Expo + React Native - one TypeScript codebase for web, iOS and Android.</li>
+      <li><strong>Backend:</strong> AWS serverless (API Gateway, Lambda), infrastructure as code with CDK.</li>
+      <li><strong>AI:</strong> Amazon Bedrock for note organization and image analysis.</li>
+      <li><strong>Process:</strong> Jira-tracked work, ADRs for decisions, and an AI-assisted build logged daily.</li>
+    </ul>
+    <p>TODO: architecture diagram and deployment pipeline.</p>
+  </section>
+
+  <section id="log">
+    <h2>Latest from the build log</h2>
+    {recent.length === 0 && <p>No entries yet.</p>}
+    <ul>
+      {recent.map((e) => (
+        <li><a href={`/log/${e.id}`}>{e.data.date.toISOString().slice(0, 10)} - {e.data.title}</a></li>
+      ))}
+    </ul>
+    <p><a href="/log">Full build log</a></p>
+  </section>
+</Base>

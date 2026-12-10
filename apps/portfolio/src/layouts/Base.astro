@@ -1,0 +1,41 @@
+---
+import { site } from "../site";
+interface Props { title?: string }
+const { title } = Astro.props;
+---
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width" />
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+    <title>{title ? `${title} | ${site.title}` : site.title}</title>
+    <meta name="description" content={site.tagline} />
+  </head>
+  <body>
+    <header>
+      <a href="/" class="brand">{site.title}</a>
+      <nav>
+        <a href="/#premise">Premise</a>
+        <a href="/#implementation">Implementation</a>
+        <a href="/log">Build log</a>
+        <a href={site.links.github}>GitHub</a>
+      </nav>
+    </header>
+    <main><slot /></main>
+    <footer>
+      {site.links.linkedin && <a href={site.links.linkedin}>LinkedIn</a>}
+      <a href={site.links.github}>Source</a>
+    </footer>
+  </body>
+</html>
+
+<style is:global>
+  :root { font-family: system-ui, sans-serif; line-height: 1.6; color: #1d1d1f; background: #fafafa; }
+  body { max-width: 52rem; margin: 0 auto; padding: 1.5rem; }
+  header, footer { display: flex; gap: 1rem; align-items: center; justify-content: space-between; flex-wrap: wrap; }
+  nav { display: flex; gap: 1rem; flex-wrap: wrap; }
+  footer { margin-top: 4rem; color: #666; justify-content: flex-start; }
+  .brand { font-weight: 700; }
+  a { color: #3b5bdb; }
+  section { margin-top: 3rem; }
+</style>

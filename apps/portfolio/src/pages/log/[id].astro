@@ -1,0 +1,23 @@
+---
+import Base from "../../layouts/Base.astro";
+import { getCollection, render } from "astro:content";
+import { site } from "../../site";
+
+export async function getStaticPaths() {
+  const entries = await getCollection("devlog");
+  return entries.map((entry) => ({ params: { id: entry.id }, props: { entry } }));
+}
+
+const { entry } = Astro.props;
+const { Content } = await render(entry);
+const commitUrl = (sha: string) => `${site.links.github}/commit/${sha}`;
+---
+<Base title={entry.data.title}>
+  <p><a href="/log">Build log</a></p>
+  <h1>{entry.data.title}</h1>
+  <p><small>{entry.data.date.toISOString().slice(0, 10)}{entry.data.hoursActive && ` · ${entry.data.hoursActive}h active`}</small></p>
+  <Content />
+  {entry.data.commits.length > 0 && (
+    <p>Commits: {entry.data.commits.map((c) => <a href={commitUrl(c)}><code>{c}</code></a>)}</p>
+  )}
+</Base>

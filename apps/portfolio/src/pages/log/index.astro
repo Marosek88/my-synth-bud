@@ -1,0 +1,17 @@
+---
+import Base from "../../layouts/Base.astro";
+import { getCollection } from "astro:content";
+
+const entries = (await getCollection("devlog")).sort((a, b) => b.data.date.valueOf() - a.data.date.valueOf());
+---
+<Base title="Build log">
+  <h1>Build log</h1>
+  <p>One entry per working day, condensed from the full record of prompts and responses behind this project.</p>
+  {entries.map((e) => (
+    <article>
+      <h2><a href={`/log/${e.id}`}>{e.data.title}</a></h2>
+      <p><small>{e.data.date.toISOString().slice(0, 10)}{e.data.hoursActive && ` · ${e.data.hoursActive}h`}{e.data.tags.length > 0 && ` · ${e.data.tags.join(", ")}`}</small></p>
+      <p>{e.data.summary}</p>
+    </article>
+  ))}
+</Base>
